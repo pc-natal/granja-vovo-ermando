@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Granja Vovô Ermando — Seu refúgio no Rio Grande do Norte</title>
+<meta name="description" content="Granja para aluguel por temporada no RN, pertinho de Parnamirim e Natal. Piscina, 4 suítes climatizadas, sala de jogos, campos esportivos. Reserve pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--verde:#2f5d3a;--verde-claro:#4e8359;--areia:#f6f1e7;--areia-escuro:#ece3d2;--terra:#b5743a;--texto:#28302a;--branco:#fff;--sombra:0 12px 40px rgba(20,40,25,.12)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--texto);background:var(--areia);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;line-height:1.15}
+  a{text-decoration:none;color:inherit}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;font-weight:600;padding:15px 28px;border-radius:50px;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 24px rgba(37,211,102,.35)}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(37,211,102,.45)}
+  .btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.7);color:#fff;box-shadow:none}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  header.nav{position:fixed;top:0;left:0;width:100%;z-index:50;padding:16px 0;transition:background .3s,padding .3s}
+  header.nav.scrolled{background:rgba(47,93,58,.96);padding:10px 0;box-shadow:0 4px 20px rgba(0,0,0,.15);backdrop-filter:blur(8px)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;color:#fff;display:flex;flex-direction:column;line-height:1}
+  .logo span{font-family:'Inter';font-size:.62rem;letter-spacing:3px;font-weight:400;opacity:.85;margin-top:4px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{color:#fff;font-size:.92rem;font-weight:500;opacity:.92}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{background:#25d366;padding:9px 20px;border-radius:50px;font-size:.85rem}
+  .menu-btn{display:none;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer}
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;text-align:center}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,30,.35),rgba(10,15,30,.6)),url('fotos/capa-piscina-noite.jpg') center/cover no-repeat;z-index:-1}
+  .hero-content{max-width:760px;margin:0 auto;padding:120px 24px 80px}
+  .hero .tag{display:inline-block;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);padding:7px 18px;border-radius:50px;margin-bottom:26px}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.3rem);margin-bottom:22px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+  .hero p{font-size:clamp(1.05rem,2vw,1.3rem);font-weight:300;max-width:560px;margin:0 auto 38px;opacity:.95}
+  .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .hero-social{display:flex;gap:18px;justify-content:center;margin-top:28px}
+  .hero-social a{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);transition:background .2s,transform .2s}
+  .hero-social a:hover{background:rgba(255,255,255,.28);transform:translateY(-3px)}
+  .hero-social svg{width:24px;height:24px;fill:#fff}
+  section{padding:96px 0}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 56px}
+  .section-head .kicker{color:var(--terra);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:.78rem;display:block;margin-bottom:14px}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);color:var(--verde);margin-bottom:16px}
+  .section-head p{color:#5c655d;font-size:1.05rem}
+  .intro{background:var(--branco)}
+  .intro-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+  .intro-text h2{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--verde);margin-bottom:20px}
+  .intro-text p{color:#4d564e;margin-bottom:16px}
+  .intro-img{border-radius:20px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/3}
+  .intro-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .features{background:var(--areia)}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .feat-card{background:var(--branco);border-radius:18px;padding:34px 28px;box-shadow:0 6px 24px rgba(20,40,25,.06);transition:transform .25s}
+  .feat-card:hover{transform:translateY(-6px)}
+  .feat-ic{width:54px;height:54px;border-radius:14px;background:var(--areia-escuro);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:18px}
+  .feat-card h3{font-size:1.2rem;color:var(--verde);margin-bottom:8px}
+  .feat-card p{color:#5c655d;font-size:.95rem}
+  .rooms{background:var(--verde);color:#fff}
+  .rooms .section-head h2{color:#fff}
+  .rooms .section-head p{color:rgba(255,255,255,.85)}
+  .rooms .section-head .kicker{color:#e9c69a}
+  .room-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:10px}
+  .room-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:28px 20px;text-align:center}
+  .room-stat .num{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:700;color:#fff;line-height:1}
+  .room-stat .lbl{font-size:.92rem;opacity:.85;margin-top:8px}
+  .room-note{text-align:center;margin-top:40px;font-size:1.02rem;opacity:.9;max-width:760px;margin-left:auto;margin-right:auto}
+  .video-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+  .video-grid blockquote{flex:1 1 360px;max-width:480px}
+  .gallery{background:var(--branco)}
+  .grid-photos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+  .grid-photos a{overflow:hidden;border-radius:14px;display:block;background:var(--areia-escuro)}
+  .grid-photos img{width:100%;height:100%;object-fit:cover;transition:transform .5s;display:block}
+  .grid-photos a:hover img{transform:scale(1.08)}
+  .tall{grid-row:span 2}
+  .wide{grid-column:span 2}
+  .audience{background:var(--areia)}
+  .aud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .aud-card{text-align:center;padding:20px}
+  .aud-emoji{font-size:2.6rem;margin-bottom:14px}
+  .aud-card h3{color:var(--verde);font-size:1.15rem;margin-bottom:6px}
+  .aud-card p{color:#5c655d;font-size:.92rem}
+  .cta{position:relative;color:#fff;text-align:center}
+  .cta::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,40,25,.68),rgba(20,40,25,.78)),url('fotos/f50.jpg') center/cover;z-index:-1}
+  .cta h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:18px}
+  .cta p{font-size:1.15rem;max-width:540px;margin:0 auto 34px;opacity:.95;font-weight:300}
+  footer{background:#1f3326;color:rgba(255,255,255,.8);padding:60px 0 30px}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:40px}
+  .foot-logo{font-family:'Fraunces',serif;font-size:1.4rem;color:#fff;margin-bottom:10px}
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:14px;letter-spacing:1px}
+  footer a{display:block;color:rgba(255,255,255,.8);margin-bottom:8px;font-size:.92rem}
+  footer a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;text-align:center;font-size:.82rem;opacity:.7}
+  .floats{position:fixed;bottom:24px;right:24px;z-index:60;display:flex;flex-direction:column;gap:14px}
+  .fbtn{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .2s}
+  .fbtn:hover{transform:scale(1.1)}
+  .fbtn svg{width:30px;height:30px;fill:#fff}
+  .fbtn.wa{background:#25d366}
+  .fbtn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  @media(max-width:880px){.nav-links{display:none}.menu-btn{display:block}.intro-grid{grid-template-columns:1fr;gap:34px}.feat-grid{grid-template-columns:1fr 1fr}.room-grid{grid-template-columns:1fr 1fr}.grid-photos{grid-template-columns:1fr 1fr;grid-auto-rows:160px}.aud-grid{grid-template-columns:1fr 1fr}.wide{grid-column:span 1}}
+  @media(max-width:520px){.feat-grid,.aud-grid{grid-template-columns:1fr}section{padding:70px 0}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">Granja Vovô Ermando<span>RIO GRANDE DO NORTE</span></a>
+    <nav class="nav-links">
+      <a href="#sobre">A Granja</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#acomodacoes">Acomodações</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#reservar" class="nav-cta">Reservar</a>
+    </nav>
+    <button class="menu-btn" onclick="document.querySelector('.nav-links').style.display='flex'">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">Aluguel por temporada</span>
+    <h1>Seu refúgio para descansar, celebrar e reunir quem você ama</h1>
+    <p>Uma granja cheia de natureza a poucos minutos de Parnamirim e Natal — piscina, pés de fruta e conforto para a família, retiros e festas inesquecíveis.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5581988230767?text=Ol%C3%A1!%20Tenho%20interesse%20em%20alugar%20a%20Granja%20Vov%C3%B4%20Ermando." class="btn" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+      <a href="#galeria" class="btn btn-ghost">Ver fotos</a>
+    </div>
+    <div class="hero-social">
+      <a href="https://wa.me/5581988230767?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Granja%20Vov%C3%B4%20Ermando." aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35zM12 2a10 10 0 0 0-8.6 15.07L2 22l5.05-1.32A10 10 0 1 0 12 2zm0 18.13c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.92-.2-.31A8.13 8.13 0 1 1 12 20.13z"/></svg></a>
+      <a href="https://www.instagram.com/granja_vovoermando/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.52.01-4.76.07-.97.04-1.5.21-1.85.34-.46.18-.8.4-1.15.74-.34.35-.56.69-.74 1.15-.13.35-.3.88-.34 1.85-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.04.97.21 1.5.34 1.85.18.46.4.8.74 1.15.35.34.69.56 1.15.74.35.13.88.3 1.85.34 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.97-.04 1.5-.21 1.85-.34.46-.18.8-.4 1.15-.74.34-.35.56-.69.74-1.15.13-.35.3-.88.34-1.85.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.04-.97-.21-1.5-.34-1.85a3.1 3.1 0 0 0-.74-1.15 3.1 3.1 0 0 0-1.15-.74c-.35-.13-.88-.3-1.85-.34-1.24-.06-1.61-.07-4.76-.07zm0 2.76a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm0 8.74a3.44 3.44 0 1 0 0-6.88 3.44 3.44 0 0 0 0 6.88zm6.74-8.94a1.24 1.24 0 1 1-2.48 0 1.24 1.24 0 0 1 2.48 0z"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="intro" id="sobre">
+  <div class="container intro-grid">
+    <div class="intro-text">
+      <span class="section-head kicker" style="display:block;margin-bottom:14px">Bem-vindo</span>
+      <h2>Um pedaço de paz para chamar de seu</h2>
+      <p>A Granja Vovô Ermando é o lugar perfeito para fins de semana, feriados e feriadões. Aqui o tempo desacelera: dá pra mergulhar na piscina, colher fruta no pé, fazer aquele churrasco, jogar uma partida e curtir a companhia de quem importa.</p>
+      <p>São pés de caju, cajá, manga, graviola, pinha e muito mais — um pomar de verdade pra criançada explorar. Com espaço de sobra e estrutura para acomodar grandes grupos, a granja recebe desde famílias em busca de descanso até retiros de igreja e grandes confraternizações.</p>
+    </div>
+    <div class="intro-img"><img src="fotos/f19.jpg" alt="Piscina da Granja Vovô Ermando" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="features" id="estrutura">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Estrutura</span>
+      <h2>Tudo pensado para o seu conforto</h2>
+      <p>Espaço amplo, climatizado e preparado para receber muita gente com tranquilidade.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-ic">🏊</div><h3>Piscina</h3><p>Área de piscina perfeita para refrescar nos dias de sol e para festas inesquecíveis.</p></div>
+      <div class="feat-card"><div class="feat-ic">🛏️</div><h3>4 suítes climatizadas</h3><p>Todos os quartos com ar-condicionado e banheiro próprio, garantindo conforto total.</p></div>
+      <div class="feat-card"><div class="feat-ic">🔥</div><h3>Churrasqueira</h3><p>Espaço gourmet para reunir todo mundo em volta de um bom churrasco.</p></div>
+      <div class="feat-card"><div class="feat-ic">🎱</div><h3>Sala de jogos</h3><p>Totó, sinuca e mesa de carteado para a diversão não parar.</p></div>
+      <div class="feat-card"><div class="feat-ic">⚽</div><h3>Campos esportivos</h3><p>Campinhos de futebol, vôlei e futebol mirim para a criançada e os adultos.</p></div>
+      <div class="feat-card"><div class="feat-ic">🥭</div><h3>Pomar de frutas</h3><p>Caju, cajá, manga, graviola, pinha e mais — colha fruta direto do pé.</p></div>
+      <div class="feat-card"><div class="feat-ic">🛋️</div><h3>Sala ampla climatizada</h3><p>Área social espaçosa, também com ar-condicionado, para conviver e relaxar.</p></div>
+      <div class="feat-card"><div class="feat-ic">👨‍👩‍👧‍👦</div><h3>Espaço para grupos</h3><p>Capacidade generosa de acomodação para famílias, igrejas e grandes grupos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="acomodacoes">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Acomodações</span>
+      <h2>Espaço para todo mundo descansar bem</h2>
+      <p>Camas confortáveis e opções extras para acomodar grupos grandes sem aperto.</p>
+    </div>
+    <div class="room-grid">
+      <div class="room-stat"><div class="num">4</div><div class="lbl">Suítes climatizadas</div></div>
+      <div class="room-stat"><div class="num">4</div><div class="lbl">Camas de casal</div></div>
+      <div class="room-stat"><div class="num">13</div><div class="lbl">Colchões avulsos solteirão</div></div>
+      <div class="room-stat"><div class="num">6</div><div class="lbl">Redes de dormir</div></div>
+    </div>
+    <p class="room-note">Além das 4 suítes (com 4 camas de casal, 1 cama de solteiro e 1 beliche), há 13 colchões avulsos, 6 redes e diversos pontos para armar redes adicionais. A sala ampla e climatizada também pode acomodar mais hóspedes com conforto.</p>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Galeria</span>
+      <h2>Conheça cada cantinho</h2>
+      <p>Um passeio pelas fotos da granja. Clique para ampliar.</p>
+    </div>
+    <div class="grid-photos">
+      <a class="tall" href="fotos/f01.jpg" target="_blank"><img src="fotos/f01.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f02.jpg" target="_blank"><img src="fotos/f02.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f03.jpg" target="_blank"><img src="fotos/f03.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f04.jpg" target="_blank"><img src="fotos/f04.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f05.jpg" target="_blank"><img src="fotos/f05.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f06.jpg" target="_blank"><img src="fotos/f06.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f07.jpg" target="_blank"><img src="fotos/f07.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f08.jpg" target="_blank"><img src="fotos/f08.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f09.jpg" target="_blank"><img src="fotos/f09.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f10.jpg" target="_blank"><img src="fotos/f10.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f11.jpg" target="_blank"><img src="fotos/f11.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f12.jpg" target="_blank"><img src="fotos/f12.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f13.jpg" target="_blank"><img src="fotos/f13.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f14.jpg" target="_blank"><img src="fotos/f14.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f15.jpg" target="_blank"><img src="fotos/f15.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f16.jpg" target="_blank"><img src="fotos/f16.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f17.jpg" target="_blank"><img src="fotos/f17.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f18.jpg" target="_blank"><img src="fotos/f18.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f19.jpg" target="_blank"><img src="fotos/f19.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f20.jpg" target="_blank"><img src="fotos/f20.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f21.jpg" target="_blank"><img src="fotos/f21.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f22.jpg" target="_blank"><img src="fotos/f22.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f23.jpg" target="_blank"><img src="fotos/f23.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f24.jpg" target="_blank"><img src="fotos/f24.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f25.jpg" target="_blank"><img src="fotos/f25.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f26.jpg" target="_blank"><img src="fotos/f26.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f27.jpg" target="_blank"><img src="fotos/f27.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f28.jpg" target="_blank"><img src="fotos/f28.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f29.jpg" target="_blank"><img src="fotos/f29.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f30.jpg" target="_blank"><img src="fotos/f30.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f31.jpg" target="_blank"><img src="fotos/f31.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f32.jpg" target="_blank"><img src="fotos/f32.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f33.jpg" target="_blank"><img src="fotos/f33.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f34.jpg" target="_blank"><img src="fotos/f34.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f35.jpg" target="_blank"><img src="fotos/f35.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f36.jpg" target="_blank"><img src="fotos/f36.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f37.jpg" target="_blank"><img src="fotos/f37.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f38.jpg" target="_blank"><img src="fotos/f38.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f39.jpg" target="_blank"><img src="fotos/f39.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f40.jpg" target="_blank"><img src="fotos/f40.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f41.jpg" target="_blank"><img src="fotos/f41.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f42.jpg" target="_blank"><img src="fotos/f42.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f43.jpg" target="_blank"><img src="fotos/f43.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f44.jpg" target="_blank"><img src="fotos/f44.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f45.jpg" target="_blank"><img src="fotos/f45.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f46.jpg" target="_blank"><img src="fotos/f46.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f47.jpg" target="_blank"><img src="fotos/f47.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f48.jpg" target="_blank"><img src="fotos/f48.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f49.jpg" target="_blank"><img src="fotos/f49.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f50.jpg" target="_blank"><img src="fotos/f50.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f51.png" target="_blank"><img src="fotos/f51.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f52.png" target="_blank"><img src="fotos/f52.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f53.png" target="_blank"><img src="fotos/f53.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f54.png" target="_blank"><img src="fotos/f54.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f55.png" target="_blank"><img src="fotos/f55.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f56.jpg" target="_blank"><img src="fotos/f56.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f57.jpg" target="_blank"><img src="fotos/f57.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f58.jpg" target="_blank"><img src="fotos/f58.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f59.jpg" target="_blank"><img src="fotos/f59.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f60.jpg" target="_blank"><img src="fotos/f60.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f61.jpg" target="_blank"><img src="fotos/f61.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f62.jpg" target="_blank"><img src="fotos/f62.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f63.jpg" target="_blank"><img src="fotos/f63.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f64.jpg" target="_blank"><img src="fotos/f64.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f65.jpg" target="_blank"><img src="fotos/f65.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f66.jpg" target="_blank"><img src="fotos/f66.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f67.jpg" target="_blank"><img src="fotos/f67.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f68.jpg" target="_blank"><img src="fotos/f68.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f69.jpg" target="_blank"><img src="fotos/f69.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f70.jpg" target="_blank"><img src="fotos/f70.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f71.jpg" target="_blank"><img src="fotos/f71.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f72.jpg" target="_blank"><img src="fotos/f72.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f73.jpg" target="_blank"><img src="fotos/f73.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f74.jpg" target="_blank"><img src="fotos/f74.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f75.jpg" target="_blank"><img src="fotos/f75.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f76.jpg" target="_blank"><img src="fotos/f76.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f77.jpg" target="_blank"><img src="fotos/f77.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f78.jpg" target="_blank"><img src="fotos/f78.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f79.jpg" target="_blank"><img src="fotos/f79.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f80.jpg" target="_blank"><img src="fotos/f80.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f81.jpg" target="_blank"><img src="fotos/f81.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f82.jpg" target="_blank"><img src="fotos/f82.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f83.jpg" target="_blank"><img src="fotos/f83.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f84.jpg" target="_blank"><img src="fotos/f84.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f85.jpg" target="_blank"><img src="fotos/f85.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f86.jpg" target="_blank"><img src="fotos/f86.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f87.jpg" target="_blank"><img src="fotos/f87.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f88.jpg" target="_blank"><img src="fotos/f88.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f89.jpg" target="_blank"><img src="fotos/f89.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f90.jpg" target="_blank"><img src="fotos/f90.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f91.jpg" target="_blank"><img src="fotos/f91.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f92.jpg" target="_blank"><img src="fotos/f92.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f93.jpg" target="_blank"><img src="fotos/f93.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f94.jpg" target="_blank"><img src="fotos/f94.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f95.jpg" target="_blank"><img src="fotos/f95.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f96.jpg" target="_blank"><img src="fotos/f96.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f97.jpg" target="_blank"><img src="fotos/f97.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f98.jpg" target="_blank"><img src="fotos/f98.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f99.jpg" target="_blank"><img src="fotos/f99.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f100.jpg" target="_blank"><img src="fotos/f100.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f101.jpg" target="_blank"><img src="fotos/f101.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f102.jpg" target="_blank"><img src="fotos/f102.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f103.jpg" target="_blank"><img src="fotos/f103.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f104.jpg" target="_blank"><img src="fotos/f104.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f105.jpg" target="_blank"><img src="fotos/f105.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f106.jpg" target="_blank"><img src="fotos/f106.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f107.jpg" target="_blank"><img src="fotos/f107.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f108.jpg" target="_blank"><img src="fotos/f108.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f109.jpg" target="_blank"><img src="fotos/f109.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f110.jpg" target="_blank"><img src="fotos/f110.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f111.jpg" target="_blank"><img src="fotos/f111.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f112.jpg" target="_blank"><img src="fotos/f112.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f113.jpg" target="_blank"><img src="fotos/f113.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f114.png" target="_blank"><img src="fotos/f114.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f115.png" target="_blank"><img src="fotos/f115.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f116.png" target="_blank"><img src="fotos/f116.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f117.png" target="_blank"><img src="fotos/f117.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f118.png" target="_blank"><img src="fotos/f118.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f119.png" target="_blank"><img src="fotos/f119.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f120.png" target="_blank"><img src="fotos/f120.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f121.png" target="_blank"><img src="fotos/f121.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f122.png" target="_blank"><img src="fotos/f122.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f123.png" target="_blank"><img src="fotos/f123.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f124.png" target="_blank"><img src="fotos/f124.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f125.png" target="_blank"><img src="fotos/f125.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f126.png" target="_blank"><img src="fotos/f126.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f127.png" target="_blank"><img src="fotos/f127.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f128.png" target="_blank"><img src="fotos/f128.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f129.png" target="_blank"><img src="fotos/f129.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f130.png" target="_blank"><img src="fotos/f130.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f131.png" target="_blank"><img src="fotos/f131.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f132.png" target="_blank"><img src="fotos/f132.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f133.png" target="_blank"><img src="fotos/f133.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f134.png" target="_blank"><img src="fotos/f134.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f135.png" target="_blank"><img src="fotos/f135.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f136.png" target="_blank"><img src="fotos/f136.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f137.png" target="_blank"><img src="fotos/f137.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f138.png" target="_blank"><img src="fotos/f138.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f139.png" target="_blank"><img src="fotos/f139.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f140.png" target="_blank"><img src="fotos/f140.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f141.png" target="_blank"><img src="fotos/f141.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f142.png" target="_blank"><img src="fotos/f142.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f143.png" target="_blank"><img src="fotos/f143.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f144.png" target="_blank"><img src="fotos/f144.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f145.png" target="_blank"><img src="fotos/f145.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f146.png" target="_blank"><img src="fotos/f146.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f147.png" target="_blank"><img src="fotos/f147.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f148.png" target="_blank"><img src="fotos/f148.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="wide" href="fotos/f149.png" target="_blank"><img src="fotos/f149.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f150.png" target="_blank"><img src="fotos/f150.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f151.png" target="_blank"><img src="fotos/f151.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f152.png" target="_blank"><img src="fotos/f152.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f153.png" target="_blank"><img src="fotos/f153.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a class="tall" href="fotos/f154.png" target="_blank"><img src="fotos/f154.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f155.png" target="_blank"><img src="fotos/f155.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f156.png" target="_blank"><img src="fotos/f156.png" loading="lazy" alt="Granja Vovô Ermando"></a>
+      <a href="fotos/f157.jpg" target="_blank"><img src="fotos/f157.jpg" loading="lazy" alt="Granja Vovô Ermando"></a>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="videos" style="background:var(--verde)">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Quem já foi, aprova</span>
+      <h2>Veja a granja em vídeo</h2>
+      <p>Influenciadores e visitantes mostrando como é viver um dia na Granja Vovô Ermando.</p>
+    </div>
+    <div class="video-grid">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/CyXNhaWNzJz/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:12px;margin:0;max-width:540px;width:100%;min-width:280px"></blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DNZUooIMnIN/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:12px;margin:0;max-width:540px;width:100%;min-width:280px"></blockquote>
+    </div>
+    <p class="room-note">Acompanhe os bastidores e novidades no Instagram <a href="https://www.instagram.com/granja_vovoermando/" target="_blank" style="color:#e9c69a;text-decoration:underline">@granja_vovoermando</a>.</p>
+  </div>
+</section>
+
+<section class="audience">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Para quem é</span>
+      <h2>O espaço certo para cada ocasião</h2>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-card"><div class="aud-emoji">👨‍👩‍👧‍👦</div><h3>Família</h3><p>Fins de semana e feriados de descanso com quem você ama.</p></div>
+      <div class="aud-card"><div class="aud-emoji">⛪</div><h3>Igreja &amp; retiros</h3><p>Estrutura ampla para encontros e retiros religiosos.</p></div>
+      <div class="aud-card"><div class="aud-emoji">🎉</div><h3>Festas</h3><p>Aniversários e confraternizações com espaço de sobra.</p></div>
+      <div class="aud-card"><div class="aud-emoji">🏊</div><h3>Festas na piscina</h3><p>Pool parties e dias de sol inesquecíveis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="localizacao" style="background:var(--branco)">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Como chegar</span>
+      <h2>Pertinho de você</h2>
+      <p>A apenas 500 metros da BR-101, no trecho entre São José de Mipibu e Parnamirim — pertinho de Parnamirim e Natal.</p>
+    </div>
+    <div class="intro-grid" style="align-items:stretch">
+      <div class="intro-text" style="display:flex;flex-direction:column;justify-content:center">
+        <h2 style="font-size:1.6rem">Fácil de encontrar 📍</h2>
+        <p>Estamos ao lado da entrada do loteamento <strong>Cidade Bela</strong>.</p>
+        <p>É super fácil chegar: basta digitar <strong>"Granja Vovô Ermando"</strong> no Google Maps ou no Waze que você chega direitinho.</p>
+        <p style="margin-top:8px"><a href="https://maps.app.goo.gl/8AQgmiGWcGLUFva67" target="_blank" class="btn" style="background:var(--verde);box-shadow:0 8px 24px rgba(47,93,58,.3)">Abrir no Google Maps</a></p>
+      </div>
+      <div class="intro-img" style="aspect-ratio:auto;min-height:340px">
+        <iframe src="https://maps.google.com/maps?q=Granja%20Vov%C3%B4%20Ermando&t=&z=14&ie=UTF8&iwloc=&output=embed" style="width:100%;height:100%;border:0;display:block" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="reservar">
+  <div class="container">
+    <h2>Garanta sua data na Granja Vovô Ermando</h2>
+    <p>Consulte disponibilidade e valores direto pelo WhatsApp. Respondemos rapidinho!</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5581988230767?text=Ol%C3%A1!%20Tenho%20interesse%20em%20alugar%20a%20Granja%20Vov%C3%B4%20Ermando." class="btn" id="cta-whats" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a href="https://www.instagram.com/granja_vovoermando/" target="_blank" class="btn btn-ghost">Ver no Instagram</a>
+    </div>
+    <p style="margin-top:24px;font-size:.95rem;opacity:.9">📍 A 500m da BR-101, entre São José de Mipibu e Parnamirim/RN · pertinho de Parnamirim e Natal</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div style="max-width:280px">
+        <div class="foot-logo">Granja Vovô Ermando</div>
+        <p style="font-size:.9rem">Seu refúgio por temporada no Rio Grande do Norte. Natureza, conforto e momentos para guardar.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="#sobre">A Granja</a>
+        <a href="#estrutura">Estrutura</a>
+        <a href="#acomodacoes">Acomodações</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#videos">Vídeos</a>
+      </div>
+      <div>
+        <h4>Reservas</h4>
+        <a href="https://wa.me/5581988230767" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/granja_vovoermando/" target="_blank">Instagram @granja_vovoermando</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 Granja Vovô Ermando · Rio Grande do Norte</div>
+  </div>
+</footer>
+
+<div class="floats">
+  <a href="https://www.instagram.com/granja_vovoermando/" class="fbtn ig" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.52.01-4.76.07-.97.04-1.5.21-1.85.34-.46.18-.8.4-1.15.74-.34.35-.56.69-.74 1.15-.13.35-.3.88-.34 1.85-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.04.97.21 1.5.34 1.85.18.46.4.8.74 1.15.35.34.69.56 1.15.74.35.13.88.3 1.85.34 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.97-.04 1.5-.21 1.85-.34.46-.18.8-.4 1.15-.74.34-.35.56-.69.74-1.15.13-.35.3-.88.34-1.85.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.04-.97-.21-1.5-.34-1.85a3.1 3.1 0 0 0-.74-1.15 3.1 3.1 0 0 0-1.15-.74c-.35-.13-.88-.3-1.85-.34-1.24-.06-1.61-.07-4.76-.07zm0 2.76a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm0 8.74a3.44 3.44 0 1 0 0-6.88 3.44 3.44 0 0 0 0 6.88zm6.74-8.94a1.24 1.24 0 1 1-2.48 0 1.24 1.24 0 0 1 2.48 0z"/></svg></a>
+  <a href="https://wa.me/5581988230767?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Granja%20Vov%C3%B4%20Ermando." class="fbtn wa" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35zM12 2a10 10 0 0 0-8.6 15.07L2 22l5.05-1.32A10 10 0 1 0 12 2zm0 18.13c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3 .78.8-2.92-.2-.31A8.13 8.13 0 1 1 12 20.13z"/></svg></a>
+</div>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+<script>
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40)});
+</script>
+</body>
+</html>
